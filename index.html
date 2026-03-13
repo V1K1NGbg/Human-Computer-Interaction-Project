@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Show Compass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Manrope:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app" aria-live="polite">
+        <section id="onboarding" class="screen" aria-label="Onboarding"></section>
+
+        <section id="mainScreen" class="screen hidden" aria-label="Recommendations">
+            <header class="topBar">
+                <div class="searchRow">
+                    <label class="srOnly" for="searchInput">Search shows</label>
+                    <input id="searchInput" type="search" placeholder="Search a show title" autocomplete="off">
+                    <button id="voiceBtn" class="iconTextBtn" aria-label="Voice search">
+                        <span aria-hidden="true">🎤</span>
+                        <span>Mic</span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="carouselWrap" aria-label="Show recommendations">
+                <button id="prevBtn" class="navArrow left" aria-label="Previous show">
+                    <span class="arrowIcon" aria-hidden="true">&#10094;</span>
+                    <span class="arrowText">Prev</span>
+                </button>
+
+                <article id="card" class="showCard" tabindex="0">
+                    <div class="trailerWrap">
+                        <p class="trailerLabel">Trailer preview</p>
+                        <img id="trailerThumb" class="trailerThumb" src="" alt="Trailer preview thumbnail">
+                        <a id="trailerPlayBtn" class="trailerPlayBtn" href="#" target="_blank" rel="noopener noreferrer"
+                            aria-label="Play trailer">Play trailer</a>
+                    </div>
+                    <p id="trailerStatus" class="trailerStatus" aria-live="polite"></p>
+                    <a id="trailerExternalLink" class="trailerExternalLink" href="#" target="_blank"
+                        rel="noopener noreferrer">Open official trailer</a>
+
+                    <div class="cardBody">
+                        <img id="poster" class="poster" alt="Show poster" src="">
+                        <div class="meta">
+                            <h2 id="title"></h2>
+                            <p id="yearLine" class="soft"></p>
+                            <div id="genreRow" class="genreRow"></div>
+                            <p id="desc"></p>
+                            <p id="why" class="why"></p>
+                            <p id="watchOn" class="watchOn"></p>
+                        </div>
+                    </div>
+                </article>
+
+                <button id="nextBtn" class="navArrow right" aria-label="Next show">
+                    <span class="arrowIcon" aria-hidden="true">&#10095;</span>
+                    <span class="arrowText">Next</span>
+                </button>
+            </section>
+
+            <footer class="actionBar">
+                <button id="dislikeBtn" class="bigBtn ghost" aria-label="Not for me">Not for me</button>
+                <button id="likeBtn" class="bigBtn solid" aria-label="Like show">Like</button>
+            </footer>
+
+            <button id="watchlistOpenBtn" class="watchlistOpen" aria-label="Open watchlist">Watchlist (0)</button>
+        </section>
+
+        <aside id="watchlistSheet" class="bottomSheet" aria-label="Liked shows">
+            <div class="sheetHandle" aria-hidden="true"></div>
+            <div class="sheetHead">
+                <h3>Liked shows</h3>
+                <button id="closeSheetBtn" class="chipBtn" aria-label="Close watchlist">Close</button>
+            </div>
+            <ul id="watchlistItems" class="watchlistItems"></ul>
+        </aside>
+
+        <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Settings">
+            <div class="modalCard">
+                <h3>Settings</h3>
+                <p class="soft">Update your preferences any time.</p>
+
+                <label class="toggleRow" for="textSizeSelect">
+                    Text size
+                    <select id="textSizeSelect">
+                        <option value="normal">Normal</option>
+                        <option value="large">Large</option>
+                    </select>
+                </label>
+
+                <label class="toggleRow" for="contrastToggle">
+                    High contrast mode
+                    <input id="contrastToggle" type="checkbox">
+                </label>
+
+                <h4 class="settingsGroupTitle">Preferred genres</h4>
+                <div id="genrePrefs" class="prefGrid"></div>
+
+                <h4 class="settingsGroupTitle">Shows you already like</h4>
+                <div id="watchedPrefs" class="prefGrid"></div>
+
+                <div class="modalActions">
+                    <button id="saveSettingsBtn" class="bigBtn solid">Save settings</button>
+                    <button id="clearDataBtn" class="bigBtn ghost" aria-label="Clear saved browser data">Clear saved
+                        data</button>
+                    <button id="closeSettingsBtn" class="bigBtn ghost">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
